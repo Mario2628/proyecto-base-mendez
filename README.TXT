@@ -1,67 +1,67 @@
-Escenario: Desarrollo de una calculadora en Python de manera colaborativa
+Escenario: Calculadora avanzada en Python (Trabajo colaborativo)
 
-Trabajo en parejas. Cada persona será ANFITRIÓN y COLABORADOR en momentos distintos.
-Se requiere programar dos operaciones avanzadas:
-- Potencia
-- Raíz cuadrada
+Rol: ANFITRIÓN
+Mario hara la base del proyecto con la operación POTENCIA funcionando.
+El COLABORADOR  miguel hará un Pull Request para agregar RAÍZ CUADRADA.
 
-Reglas:
-- El ANFITRIÓN crea el repo base y SOLO implementa "potencia".
-- El COLABORADOR implementa "raíz cuadrada" mediante un Pull Request al repo del ANFITRIÓN.
+Estructura del proyecto
+proyecto-base-tu_nombre/
+├─ README.txt
+├─ main.py
+└─ clases/
+   └─ avanzadas.py
 
-REQUISITOS
-- Python 3.9+ instalado
-- Git instalado
+Requisitos
+- Python 3.9+
+- Git
 - Cuenta de GitHub
 
-ESTRUCTURA
-proyecto-base-tu_nombre/
-  ├─ README.txt
-  ├─ main.py
-  └─ clases/
-     └─ avanzadas.py
+Ejecución
+python main.py
 
-INSTRUCCIONES (ROL ANFITRIÓN)
-1) Crear repo en GitHub: proyecto-base-tu_nombre
-2) Clonar y entrar:
-   git clone https://github.com/TU_USUARIO/proyecto-base-tu_nombre.git
-   cd proyecto-base-tu_nombre
-3) Crear rama principal si aplica:
-   git branch -M main   (o master si usas ese nombre)
-4) Añadir y subir base:
+Flujo recomendado (ANFITRIÓN)
+1) Crea el repositorio en GitHub: proyecto-base-tu_nombre
+2) Sube la base (solo potencia):
+   git init
    git add .
    git commit -m "Base del proyecto con potencia implementada"
-   git push -u origin main
-5) Invitar a tu pareja a colaborar (o pedirle que haga fork)
-6) Crear Issue: "Implementar raíz cuadrada"
-7) Esperar Pull Request del colaborador y hacer el Merge
-8) Actualizar local:
+   git remote add origin https://github.com/Mario2628/proyecto-base-mendez.git
+   git push -u origin master
+
+3) Comparte el repositorio con tu compañero (o que haga fork).
+4) Crea un Issue: "Implementar raíz_cuadrada(x) en clases/avanzadas.py".
+5) Espera el Pull Request de tu colaborador y haz el Merge.
+6) Actualiza tu local:
    git pull origin main
 
-INSTRUCCIONES (ROL COLABORADOR)
-1) Fork del repo del anfitrión
-2) Clonar tu fork:
-   git clone https://github.com/TU_USUARIO/PROYECTO_FORK.git
-   cd PROYECTO_FORK
-3) Crear rama de trabajo:
+Rol del COLABORADOR (instrucciones)
+1) Haz Fork del repo del anfitrión.
+2) Clona tu fork:
+   git clone https://github.com/Mario2628/proyecto-base-mendez.git
+   cd proyecto-base-tu_nombre
+3) Crea una rama de trabajo:
    git switch -c feature/raiz-cuadrada
-4) Implementar raíz cuadrada en clases/avanzadas.py
-5) Probar:
+4) Implementa en clases/avanzadas.py:
+   - Definir metodo: raiz_cuadrada(self, x: float) -> float
+   - Validar x >= 0; si x < 0, levantar ValueError
+   - Retornar math.sqrt(x)
+5) Prueba localmente:
    python main.py
-6) Commit y push:
+6) Guarda y sube:
    git add .
    git commit -m "Implementa raíz cuadrada"
    git push -u origin feature/raiz-cuadrada
-7) Crear Pull Request hacia el repositorio del anfitrión:
-   base: main (repo del anfitrión)  ← compare: feature/raiz-cuadrada (tu fork)
-8) Avisar al anfitrión para revisión y Merge
+7) Crea Pull Request hacia el repo del anfitrión:
+   base: main (repo anfitrión) ← compare: feature/raiz-cuadrada (tu fork)
+8) Avisar para revisión y Merge.
 
-CÓMO EJECUTAR
-python main.py
+Criterios de aceptación
+- Potencia funciona (anfitrión).
+- Raíz cuadrada implementada con validación y manejo de errores (colaborador).
+- main.py muestra menú y ejecuta correctamente las opciones disponibles.
+- Código claro y con mensajes de error comprensibles.
 
-EVIDENCIAS QUE SE PIDEN (tomar capturas):
-- Pantalla del Fork creado en tu cuenta
-- git log --oneline mostrando tu commit
-- Pull Request creado
-- Merge realizado
-- Enlace a tu fork con la funcionalidad implementada
+Notas
+- Mantener mensajes de commit descriptivos.
+- No incluir librerías innecesarias.
+- Si tu rama principal es "master", reemplaza "main" por "master" en los comandos.
